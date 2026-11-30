@@ -53,6 +53,10 @@ def main():
     if written != data:
         print("read-back mismatch", file=sys.stderr)
         return 1
+    ok, reason = check_line(written.decode("utf-8"))
+    if not ok:
+        print(f"written entry failed validation: {reason}", file=sys.stderr)
+        return 1
 
     print(f"{len(ENTRY)} characters written to {path}")
     return 0
